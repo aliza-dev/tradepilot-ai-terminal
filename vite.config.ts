@@ -3,8 +3,11 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Adding the base path for GitHub Pages deployment
-  base: '/tradepilot-ai-terminal/', 
+  /**
+   * Root `/` for Vercel, Netlify, and local dev. GitHub Pages needs your repo path, e.g.
+   * `base: '/tradepilot-ai/'` — build with that only when publishing to `*.github.io/<repo>/`.
+   */
+  base: '/',
   plugins: [react()],
   /** Pre-bundle CJS Plotly factory so dev server resolves a real function (avoids `createPlotlyComponent is not a function`). */
   optimizeDeps: {
