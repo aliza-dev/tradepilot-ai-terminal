@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Global base styles for the AI crypto trading dashboard.
+ * Tailwind theme tokens (surface, border, accent.*) are defined in tailwind.config.js.
+ */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  html.dark,
+  html.dark body {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-surface font-sans text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /**
+   * Stylized range for Time Machine backtest scrubber (WebKit + Firefox).
+   */
+  .time-machine-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      rgb(39 39 42 / 0.85) 0%,
+      rgb(63 63 70 / 0.5) 50%,
+      rgb(99 102 241 / 0.25) 100%
+    );
+    outline: none;
+  }
+
+  .time-machine-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: linear-gradient(145deg, rgb(129 140 248) 0%, rgb(99 102 241) 55%, rgb(79 70 229) 100%);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.35),
+      0 0 18px rgb(129 140 248 / 0.55);
+    cursor: grab;
+  }
+
+  .time-machine-range::-webkit-slider-thumb:active {
+    cursor: grabbing;
+  }
+
+  .time-machine-range::-webkit-slider-runnable-track {
+    height: 0.625rem;
+    border-radius: 9999px;
+  }
+
+  .time-machine-range::-moz-range-thumb {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: linear-gradient(145deg, rgb(129 140 248) 0%, rgb(99 102 241) 55%, rgb(79 70 229) 100%);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.35),
+      0 0 18px rgb(129 140 248 / 0.55);
+    cursor: grab;
+  }
+
+  .time-machine-range::-moz-range-track {
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      rgb(39 39 42 / 0.85) 0%,
+      rgb(63 63 70 / 0.5) 50%,
+      rgb(99 102 241 / 0.25) 100%
+    );
+  }
+}
