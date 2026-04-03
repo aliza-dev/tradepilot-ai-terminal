@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Adding the base path for GitHub Pages deployment
+  base: '/tradepilot-ai-terminal/', 
   plugins: [react()],
   /** Pre-bundle CJS Plotly factory so dev server resolves a real function (avoids `createPlotlyComponent is not a function`). */
   optimizeDeps: {
